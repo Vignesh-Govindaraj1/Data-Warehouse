@@ -1,0 +1,3233 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20224.22.1117.1841                               -->
+<workbook original-version='18.1' source-build='2022.4.0 (20224.22.1117.1841)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AccessibleZoneTabOrder.true...AccessibleZoneTabOrder />
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource caption='prices+ (Multiple Connections)' inline='true' name='federated.0ro49wo180s76213b0tik1edamqi' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='34.65.143.250 (2)' name='postgres.0yc7loi0ryc3e51fsxfcx1l6xmwf'>
+            <connection authentication='username-password' class='postgres' dbname='marketdata' one-time-sql='' port='5432' server='34.65.143.250' username='Vignesh' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='postgres.0yc7loi0ryc3e51fsxfcx1l6xmwf' name='hist_prices' table='[yfinance].[hist_prices]' type='table' />
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation all='true' name='prices+' type='union'>
+            <relation connection='postgres.0yc7loi0ryc3e51fsxfcx1l6xmwf' name='prices' table='[yfinance].[prices]' type='table' />
+          </relation>
+          <relation connection='postgres.0yc7loi0ryc3e51fsxfcx1l6xmwf' name='hist_prices' table='[yfinance].[hist_prices]' type='table' />
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <cols>
+          <map key='[Table Name]' value='[prices+].[Table Name]' />
+          <map key='[date (hist_prices)]' value='[hist_prices].[date]' />
+          <map key='[date]' value='[prices+].[date]' />
+          <map key='[high]' value='[hist_prices].[high]' />
+          <map key='[low]' value='[hist_prices].[low]' />
+          <map key='[open]' value='[hist_prices].[open]' />
+          <map key='[price (hist_prices)]' value='[hist_prices].[price]' />
+          <map key='[price]' value='[prices+].[price]' />
+          <map key='[symbol (hist_prices)]' value='[hist_prices].[symbol]' />
+          <map key='[symbol]' value='[prices+].[symbol]' />
+          <map key='[volume]' value='[hist_prices].[volume]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>symbol</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[symbol]</local-name>
+            <parent-name>[prices+]</parent-name>
+            <remote-alias>symbol</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>6</width>
+            <contains-null>false</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[prices (yfinance.prices)_FFD70EAA7EA04B8DAF9C48AF5CB87FA1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[date]</local-name>
+            <parent-name>[prices+]</parent-name>
+            <remote-alias>date</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[prices (yfinance.prices)_FFD70EAA7EA04B8DAF9C48AF5CB87FA1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>price</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[price]</local-name>
+            <parent-name>[prices+]</parent-name>
+            <remote-alias>price</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[prices (yfinance.prices)_FFD70EAA7EA04B8DAF9C48AF5CB87FA1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Table Name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Table Name]</local-name>
+            <parent-name>[prices+]</parent-name>
+            <remote-alias>Table Name</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RIN' />
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[prices (yfinance.prices)_FFD70EAA7EA04B8DAF9C48AF5CB87FA1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>symbol</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[symbol (hist_prices)]</local-name>
+            <parent-name>[hist_prices]</parent-name>
+            <remote-alias>symbol</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>6</width>
+            <contains-null>false</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[date (hist_prices)]</local-name>
+            <parent-name>[hist_prices]</parent-name>
+            <remote-alias>date</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>open</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[open]</local-name>
+            <parent-name>[hist_prices]</parent-name>
+            <remote-alias>open</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>high</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[high]</local-name>
+            <parent-name>[hist_prices]</parent-name>
+            <remote-alias>high</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>low</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[low]</local-name>
+            <parent-name>[hist_prices]</parent-name>
+            <remote-alias>low</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>price</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[price (hist_prices)]</local-name>
+            <parent-name>[hist_prices]</parent-name>
+            <remote-alias>price</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>volume</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[volume]</local-name>
+            <parent-name>[hist_prices]</parent-name>
+            <remote-alias>volume</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <_.fcp.ObjectModelTableType.true...column caption='hist_prices' datatype='table' name='[__tableau_internal_object_id__].[hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='prices' datatype='table' name='[__tableau_internal_object_id__].[prices (yfinance.prices)_FFD70EAA7EA04B8DAF9C48AF5CB87FA1]' role='measure' type='quantitative' />
+      <column caption='Date (Hist Prices)' datatype='date' name='[date (hist_prices)]' role='dimension' type='ordinal' />
+      <column caption='Date' datatype='date' name='[date]' role='dimension' type='ordinal' />
+      <column caption='High' datatype='real' name='[high]' role='measure' type='quantitative' />
+      <column caption='Low' datatype='real' name='[low]' role='measure' type='quantitative' />
+      <column caption='Open' datatype='real' name='[open]' role='measure' type='quantitative' />
+      <column caption='Price (Hist Prices)' datatype='real' name='[price (hist_prices)]' role='measure' type='quantitative' />
+      <column caption='Price' datatype='real' name='[price]' role='measure' type='quantitative' />
+      <column caption='Symbol (Hist Prices)' datatype='string' name='[symbol (hist_prices)]' role='dimension' type='nominal' />
+      <column caption='Symbol' datatype='string' name='[symbol]' role='dimension' type='nominal' />
+      <column caption='Volume' datatype='real' name='[volume]' role='measure' type='quantitative' />
+      <column-instance column='[symbol (hist_prices)]' derivation='None' name='[none:symbol (hist_prices):nk]' pivot='key' type='nominal' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:symbol (hist_prices):nk]' type='palette'>
+            <map to='#499894'>
+              <bucket>&quot;ADBE&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;AMD&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;AXON&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;BMY&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;CDW&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;COF&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;CZR&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;DVN&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;ESS&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;FIS&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;GOOG&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;HRL&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;IR&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;KLAC&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;LUV&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;MKTX&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;MU&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;NXPI&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;PFG&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;PXD&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;SBUX&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;SYF&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;TRV&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;VFC&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;WM&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;AAL&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;AKAM&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;APH&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;BG&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;CAT&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;CMA&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;CSX&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;DLTR&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;EMR&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;FAST&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;GEHC&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;HES&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;ILMN&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;JNPR&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;LIN&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;MCO&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;MRO&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;NSC&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;PAYC&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;POOL&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;ROK&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;SRE&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;TGT&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;UHS&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;WAT&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;XYL&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;ABNB&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;ALL&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;AVB&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;BKNG&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;CCI&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;CMI&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;CTSH&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;DRI&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;EQIX&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;FE&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;GL&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;HOLX&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;INVH&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;KEY&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;LNT&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;META&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;MSI&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;NVDA&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;PEAK&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;PSA&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;RSG&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;STX&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;TPR&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;UPS&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;WEC&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;ZION&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;ADSK&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;AMT&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;BAC&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;BSX&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;CFG&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;COST&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;DE&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;ECL&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;EVRG&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;FOX&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;GRMN&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;HUBB&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;ITW&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;KO&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;LYV&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;MNST&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;NEE&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;OMC&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;PHM&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;RCL&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;SHW&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;TAP&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;TT&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;VMC&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;WRK&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;ADI&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;AME&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;AXP&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;BR&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;CE&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;COO&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;D&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;DXCM&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;ETN&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;FITB&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;GOOGL&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;HSIC&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;IRM&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;KMB&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;LVS&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;MLM&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;NCLH&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;O&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;PG&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;PYPL&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;SCHW&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;SYK&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;TSCO&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;VICI&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;WMB&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;ABT&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;ALLE&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;AVGO&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;BKR&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;CCL&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;CMS&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;CTVA&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;DTE&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;EQR&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;FFIV&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;GLW&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;HON&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;IP&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;KEYS&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;LOW&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;MGM&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;MTB&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;NVR&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;PEG&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;PSX&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;RTX&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;STZ&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;TRGP&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;URI&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;WELL&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;ZTS&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;AIZ&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;APA&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;BEN&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;CAH&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;CL&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;CSCO&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;DIS&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;ELV&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;F&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;GD&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;HCA&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;IEX&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;JKHY&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;LH&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;MCHP&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;MRK&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;NOW&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;PANW&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;PNW&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;RL&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;SPG&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;TFC&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;UBER&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;VZ&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;XOM&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;A&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;ALB&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;APTV&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;BIIB&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;CB&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;CMCSA&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;CTAS&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;DOV&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;ENPH&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;FCX&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;GEN&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;HIG&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;INCY&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;JPM&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;LKQ&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;MDLZ&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;MS&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;NTAP&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;PAYX&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;PPG&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;ROL&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;STE&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;TJX&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;ULTA&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;WBA&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;YUM&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;AFL&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;AON&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;BBY&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;C&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;CI&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;CRL&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;DHI&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;EIX&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;EXPE&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;FTNT&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;HAS&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;ICE&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;JBL&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;LDOS&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;MAS&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;MPC&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;NKE&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;OTIS&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;PNC&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;RHI&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;SNPS&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;TEL&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;TYL&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;VTR&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;WYNN&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;ACGL&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;AMAT&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;AVY&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;BLDR&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;CDAY&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;CNC&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;CVS&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;DUK&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;EQT&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;FI&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;GM&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;HPE&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;IPG&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;KHC&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;LRCX&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;MHK&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;MTCH&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;NWS&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;PEP&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;PTC&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;RVTY&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;SWK&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;TRMB&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;USB&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;WFC&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;AEE&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;AMZN&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;BALL&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;BWA&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;CHD&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;CPB&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;DFS&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;ED&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;EW&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;FOXA&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;GS&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;HUM&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;IVZ&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;KR&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;MA&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;MO&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;NEM&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;ON&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;PKG&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;REG&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;SJM&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;TDG&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;TTWO&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;VRSK&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;WST&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;AEP&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;ANET&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;BAX&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;BX&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;CHRW&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;CPRT&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;DG&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;EFX&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;EXC&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;FRT&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;GWW&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;HWM&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;J&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;KVUE&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;MAA&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;MOH&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;NFLX&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;ORCL&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;PLD&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;REGN&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;SLB&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;TDY&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;TXN&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;VRSN&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;WTW&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;AIG&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;AOS&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;BDX&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;CAG&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;CINF&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;CRM&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;DHR&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;EL&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;EXR&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;FTV&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;HBAN&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;IDXX&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;JCI&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;LEN&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;MCD&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;MPWR&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;NOC&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;OXY&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;PNR&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;RJF&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;SO&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;TER&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;UAL&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;VTRS&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;XEL&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;AJG&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;APD&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;BF-B&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;CARR&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;CLX&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;CSGP&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;DLR&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;EMN&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;FANG&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;GE&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;HD&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;IFF&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;JNJ&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;LHX&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;MCK&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;MRNA&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;NRG&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;PARA&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;PODD&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;RMD&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;SPGI&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;TFX&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;UDR&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;WAB&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;XRAY&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;ADM&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;AMGN&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;AZO&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;BRK-B&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;CEG&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;COP&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;DAL&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;EA&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;ETR&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;FLT&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;GPC&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;HST&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;ISRG&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;KMI&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;LW&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;MMC&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;NDAQ&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;ODFL&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;PGR&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;QCOM&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;SEDG&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;SYY&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;TSLA&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;VLO&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;WMT&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;ACN&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;AMCR&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;AWK&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;BLK&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;CDNS&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;CNP&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;CVX&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;DVA&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;ES&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;FICO&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;GNRC&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;HPQ&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;IQV&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;KIM&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;LULU&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;MKC&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;MTD&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;NWSA&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;PFE&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;PWR&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;SBAC&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;SWKS&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;TROW&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;V&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;WHR&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;AAPL&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;ALGN&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;ARE&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;BIO&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;CBOE&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;CME&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;CTLT&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;DOW&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;EOG&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;FDS&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;GILD&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;HII&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;INTC&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;K&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;LLY&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;MDT&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;MSCI&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;NTRS&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;PCAR&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;PPL&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;ROP&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;STLD&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;TMO&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;UNH&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;WBD&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;ZBH&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;AES&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;ANSS&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;BBWI&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;BXP&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;CHTR&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;CPT&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;DGX&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;EG&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;EXPD&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;FSLR&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;HAL&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;IBM&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;JBHT&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;L&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;MAR&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;MOS&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;NI&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;ORLY&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;PM&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;RF&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;SNA&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;TECH&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;TXT&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;VRTX&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;WY&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;ADP&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;AMP&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;BA&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;BRO&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;CF&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;COR&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;DD&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;EBAY&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;ETSY&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;FMC&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;GPN&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;HSY&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;IT&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;KMX&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;LYB&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;MMM&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;NDSN&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;OKE&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;PH&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;QRVO&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;SEE&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;T&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;TSN&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;VLTO&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;WRB&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;ABBV&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;ALK&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;ATO&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;BK&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;CBRE&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;CMG&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;CTRA&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;DPZ&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;EPAM&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;FDX&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;GIS&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;HLT&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;INTU&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;KDP&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;LMT&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;MET&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;MSFT&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;NUE&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;PCG&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;PRU&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;ROST&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;STT&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;TMUS&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;UNP&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;WDC&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;ZBRA&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;India&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='hist_prices' id='hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E'>
+            <properties context=''>
+              <relation connection='postgres.0yc7loi0ryc3e51fsxfcx1l6xmwf' name='hist_prices' table='[yfinance].[hist_prices]' type='table' />
+            </properties>
+          </object>
+          <object caption='prices' id='prices (yfinance.prices)_FFD70EAA7EA04B8DAF9C48AF5CB87FA1'>
+            <properties context=''>
+              <relation all='true' name='prices+' type='union'>
+                <relation connection='postgres.0yc7loi0ryc3e51fsxfcx1l6xmwf' name='prices' table='[yfinance].[prices]' type='table' />
+              </relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[symbol]' />
+              <expression op='[symbol (hist_prices)]' />
+            </expression>
+            <first-end-point object-id='prices (yfinance.prices)_FFD70EAA7EA04B8DAF9C48AF5CB87FA1' />
+            <second-end-point object-id='hist_prices (yfinance.hist_prices)_C7A478253A8E4F06AD36626315E91A8E' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+    <datasource caption='hist_news (alphavantage.hist_news)+ (newsdata)' inline='true' name='federated.0o98wmv0r56u1h1gqzf050kcm7w5' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='34.65.143.250' name='postgres.1d8ov8o14mdsa11b3en7a01x9g6t'>
+            <connection authentication='username-password' class='postgres' dbname='newsdata' one-time-sql='' port='5432' server='34.65.143.250' username='Vignesh' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='postgres.1d8ov8o14mdsa11b3en7a01x9g6t' name='hist_news' table='[alphavantage].[hist_news]' type='table' />
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation connection='postgres.1d8ov8o14mdsa11b3en7a01x9g6t' name='hist_news' table='[alphavantage].[hist_news]' type='table' />
+          <relation connection='postgres.1d8ov8o14mdsa11b3en7a01x9g6t' name='metrics' table='[alphavantage].[metrics]' type='table' />
+          <relation connection='postgres.1d8ov8o14mdsa11b3en7a01x9g6t' name='news' table='[alphavantage].[news]' type='table' />
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <cols>
+          <map key='[address]' value='[metrics].[address]' />
+          <map key='[analyst_target_price]' value='[metrics].[analyst_target_price]' />
+          <map key='[asset_type]' value='[metrics].[asset_type]' />
+          <map key='[beta]' value='[metrics].[beta]' />
+          <map key='[book_value]' value='[metrics].[book_value]' />
+          <map key='[cik]' value='[metrics].[cik]' />
+          <map key='[country]' value='[metrics].[country]' />
+          <map key='[currency]' value='[metrics].[currency]' />
+          <map key='[diluted_eps_ttm]' value='[metrics].[diluted_eps_ttm]' />
+          <map key='[dividend_date]' value='[metrics].[dividend_date]' />
+          <map key='[dividend_per_share]' value='[metrics].[dividend_per_share]' />
+          <map key='[dividend_yield]' value='[metrics].[dividend_yield]' />
+          <map key='[ebitda]' value='[metrics].[ebitda]' />
+          <map key='[eps]' value='[metrics].[eps]' />
+          <map key='[ev_to_ebitda]' value='[metrics].[ev_to_ebitda]' />
+          <map key='[ev_to_revenue]' value='[metrics].[ev_to_revenue]' />
+          <map key='[ex_dividend_date]' value='[metrics].[ex_dividend_date]' />
+          <map key='[exchange]' value='[metrics].[exchange]' />
+          <map key='[fifty_day_moving_average]' value='[metrics].[fifty_day_moving_average]' />
+          <map key='[fifty_two_week_high]' value='[metrics].[fifty_two_week_high]' />
+          <map key='[fifty_two_week_low]' value='[metrics].[fifty_two_week_low]' />
+          <map key='[fiscal_year_end]' value='[metrics].[fiscal_year_end]' />
+          <map key='[forward_pe]' value='[metrics].[forward_pe]' />
+          <map key='[gross_profit_ttm]' value='[metrics].[gross_profit_ttm]' />
+          <map key='[industry]' value='[metrics].[industry]' />
+          <map key='[latest_quarter]' value='[metrics].[latest_quarter]' />
+          <map key='[market_capitalization]' value='[metrics].[market_capitalization]' />
+          <map key='[name]' value='[metrics].[name]' />
+          <map key='[operating_margin_ttm]' value='[metrics].[operating_margin_ttm]' />
+          <map key='[pe_ratio]' value='[metrics].[pe_ratio]' />
+          <map key='[peg_ratio]' value='[metrics].[peg_ratio]' />
+          <map key='[price_to_book_ratio]' value='[metrics].[price_to_book_ratio]' />
+          <map key='[price_to_sales_ratio_ttm]' value='[metrics].[price_to_sales_ratio_ttm]' />
+          <map key='[profit_margin]' value='[metrics].[profit_margin]' />
+          <map key='[quarterly_earnings_growth_yoy]' value='[metrics].[quarterly_earnings_growth_yoy]' />
+          <map key='[quarterly_revenue_growth_yoy]' value='[metrics].[quarterly_revenue_growth_yoy]' />
+          <map key='[relevance_score (news)]' value='[news].[relevance_score]' />
+          <map key='[relevance_score]' value='[hist_news].[relevance_score]' />
+          <map key='[return_on_assets_ttm]' value='[metrics].[return_on_assets_ttm]' />
+          <map key='[return_on_equity_ttm]' value='[metrics].[return_on_equity_ttm]' />
+          <map key='[revenue_per_share_ttm]' value='[metrics].[revenue_per_share_ttm]' />
+          <map key='[revenue_ttm]' value='[metrics].[revenue_ttm]' />
+          <map key='[sector]' value='[metrics].[sector]' />
+          <map key='[sentiment_label (news)]' value='[news].[sentiment_label]' />
+          <map key='[sentiment_label]' value='[hist_news].[sentiment_label]' />
+          <map key='[sentiment_score (news)]' value='[news].[sentiment_score]' />
+          <map key='[sentiment_score]' value='[hist_news].[sentiment_score]' />
+          <map key='[shares_outstanding]' value='[metrics].[shares_outstanding]' />
+          <map key='[source (news)]' value='[news].[source]' />
+          <map key='[source]' value='[hist_news].[source]' />
+          <map key='[symbol]' value='[metrics].[symbol]' />
+          <map key='[ticker (news)]' value='[news].[ticker]' />
+          <map key='[ticker]' value='[hist_news].[ticker]' />
+          <map key='[time_published (news)]' value='[news].[time_published]' />
+          <map key='[time_published]' value='[hist_news].[time_published]' />
+          <map key='[title (news)]' value='[news].[title]' />
+          <map key='[title]' value='[hist_news].[title]' />
+          <map key='[trailing_pe]' value='[metrics].[trailing_pe]' />
+          <map key='[two_hundred_day_moving_average]' value='[metrics].[two_hundred_day_moving_average]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>ticker</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ticker]</local-name>
+            <parent-name>[hist_news]</parent-name>
+            <remote-alias>ticker</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>time_published</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[time_published]</local-name>
+            <parent-name>[hist_news]</parent-name>
+            <remote-alias>time_published</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>title</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[title]</local-name>
+            <parent-name>[hist_news]</parent-name>
+            <remote-alias>title</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>source</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[source]</local-name>
+            <parent-name>[hist_news]</parent-name>
+            <remote-alias>source</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>relevance_score</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[relevance_score]</local-name>
+            <parent-name>[hist_news]</parent-name>
+            <remote-alias>relevance_score</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sentiment_score</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[sentiment_score]</local-name>
+            <parent-name>[hist_news]</parent-name>
+            <remote-alias>sentiment_score</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sentiment_label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sentiment_label]</local-name>
+            <parent-name>[hist_news]</parent-name>
+            <remote-alias>sentiment_label</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>symbol</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[symbol]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>symbol</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>asset_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[asset_type]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>asset_type</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[name]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>name</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cik</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[cik]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>cik</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>exchange</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[exchange]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>exchange</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>currency</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[currency]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>currency</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>country</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[country]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>country</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sector]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>sector</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>industry</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[industry]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>industry</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>address</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[address]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>address</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fiscal_year_end</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[fiscal_year_end]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>fiscal_year_end</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>latest_quarter</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[latest_quarter]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>latest_quarter</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>market_capitalization</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[market_capitalization]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>market_capitalization</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ebitda</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[ebitda]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>ebitda</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pe_ratio</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[pe_ratio]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>pe_ratio</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>peg_ratio</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[peg_ratio]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>peg_ratio</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>book_value</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[book_value]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>book_value</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dividend_per_share</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[dividend_per_share]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>dividend_per_share</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dividend_yield</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[dividend_yield]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>dividend_yield</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>eps</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[eps]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>eps</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>revenue_per_share_ttm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[revenue_per_share_ttm]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>revenue_per_share_ttm</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>profit_margin</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[profit_margin]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>profit_margin</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>operating_margin_ttm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[operating_margin_ttm]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>operating_margin_ttm</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>return_on_assets_ttm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[return_on_assets_ttm]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>return_on_assets_ttm</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>return_on_equity_ttm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[return_on_equity_ttm]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>return_on_equity_ttm</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>revenue_ttm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[revenue_ttm]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>revenue_ttm</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>gross_profit_ttm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[gross_profit_ttm]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>gross_profit_ttm</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>diluted_eps_ttm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[diluted_eps_ttm]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>diluted_eps_ttm</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>quarterly_earnings_growth_yoy</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[quarterly_earnings_growth_yoy]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>quarterly_earnings_growth_yoy</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>quarterly_revenue_growth_yoy</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[quarterly_revenue_growth_yoy]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>quarterly_revenue_growth_yoy</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>analyst_target_price</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[analyst_target_price]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>analyst_target_price</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>trailing_pe</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[trailing_pe]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>trailing_pe</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>forward_pe</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[forward_pe]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>forward_pe</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>price_to_sales_ratio_ttm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[price_to_sales_ratio_ttm]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>price_to_sales_ratio_ttm</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>price_to_book_ratio</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[price_to_book_ratio]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>price_to_book_ratio</remote-alias>
+            <ordinal>43</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ev_to_revenue</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[ev_to_revenue]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>ev_to_revenue</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ev_to_ebitda</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[ev_to_ebitda]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>ev_to_ebitda</remote-alias>
+            <ordinal>45</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>beta</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[beta]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>beta</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fifty_two_week_high</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[fifty_two_week_high]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>fifty_two_week_high</remote-alias>
+            <ordinal>47</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fifty_two_week_low</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[fifty_two_week_low]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>fifty_two_week_low</remote-alias>
+            <ordinal>48</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fifty_day_moving_average</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[fifty_day_moving_average]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>fifty_day_moving_average</remote-alias>
+            <ordinal>49</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>two_hundred_day_moving_average</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[two_hundred_day_moving_average]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>two_hundred_day_moving_average</remote-alias>
+            <ordinal>50</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>shares_outstanding</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[shares_outstanding]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>shares_outstanding</remote-alias>
+            <ordinal>51</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dividend_date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[dividend_date]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>dividend_date</remote-alias>
+            <ordinal>52</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ex_dividend_date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[ex_dividend_date]</local-name>
+            <parent-name>[metrics]</parent-name>
+            <remote-alias>ex_dividend_date</remote-alias>
+            <ordinal>53</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ticker</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ticker (news)]</local-name>
+            <parent-name>[news]</parent-name>
+            <remote-alias>ticker</remote-alias>
+            <ordinal>55</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>time_published</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[time_published (news)]</local-name>
+            <parent-name>[news]</parent-name>
+            <remote-alias>time_published</remote-alias>
+            <ordinal>56</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>title</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[title (news)]</local-name>
+            <parent-name>[news]</parent-name>
+            <remote-alias>title</remote-alias>
+            <ordinal>57</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>source</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[source (news)]</local-name>
+            <parent-name>[news]</parent-name>
+            <remote-alias>source</remote-alias>
+            <ordinal>58</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>relevance_score</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[relevance_score (news)]</local-name>
+            <parent-name>[news]</parent-name>
+            <remote-alias>relevance_score</remote-alias>
+            <ordinal>59</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sentiment_score</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[sentiment_score (news)]</local-name>
+            <parent-name>[news]</parent-name>
+            <remote-alias>sentiment_score</remote-alias>
+            <ordinal>60</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>17</precision>
+            <contains-null>true</contains-null>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sentiment_label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sentiment_label (news)]</local-name>
+            <parent-name>[news]</parent-name>
+            <remote-alias>sentiment_label</remote-alias>
+            <ordinal>61</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2147483647</width>
+            <contains-null>true</contains-null>
+            <cast-to-local-type>true</cast-to-local-type>
+            <collation flag='0' name='LEN_RUS' />
+            <attributes>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <_.fcp.ObjectModelTableType.true...column caption='hist_news' datatype='table' name='[__tableau_internal_object_id__].[hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='metrics' datatype='table' name='[__tableau_internal_object_id__].[metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='news' datatype='table' name='[__tableau_internal_object_id__].[news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45]' role='measure' type='quantitative' />
+      <column caption='Address' datatype='string' name='[address]' role='dimension' type='nominal' />
+      <column caption='Analyst Target Price' datatype='real' name='[analyst_target_price]' role='measure' type='quantitative' />
+      <column caption='Asset Type' datatype='string' name='[asset_type]' role='dimension' type='nominal' />
+      <column caption='Beta' datatype='real' name='[beta]' role='measure' type='quantitative' />
+      <column caption='Book Value' datatype='real' name='[book_value]' role='measure' type='quantitative' />
+      <column caption='Cik' datatype='string' name='[cik]' role='dimension' type='nominal' />
+      <column caption='Country' datatype='string' name='[country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+      <column caption='Currency' datatype='string' name='[currency]' role='dimension' type='nominal' />
+      <column caption='Diluted Eps Ttm' datatype='real' name='[diluted_eps_ttm]' role='measure' type='quantitative' />
+      <column caption='Dividend Date' datatype='date' name='[dividend_date]' role='dimension' type='ordinal' />
+      <column caption='Dividend Per Share' datatype='real' name='[dividend_per_share]' role='measure' type='quantitative' />
+      <column caption='Dividend Yield' datatype='real' name='[dividend_yield]' role='measure' type='quantitative' />
+      <column caption='Ebitda' datatype='real' name='[ebitda]' role='measure' type='quantitative' />
+      <column caption='Eps' datatype='real' name='[eps]' role='measure' type='quantitative' />
+      <column caption='Ev To Ebitda' datatype='real' name='[ev_to_ebitda]' role='measure' type='quantitative' />
+      <column caption='Ev To Revenue' datatype='real' name='[ev_to_revenue]' role='measure' type='quantitative' />
+      <column caption='Ex Dividend Date' datatype='date' name='[ex_dividend_date]' role='dimension' type='ordinal' />
+      <column caption='Exchange' datatype='string' name='[exchange]' role='dimension' type='nominal' />
+      <column caption='Fifty Day Moving Average' datatype='real' name='[fifty_day_moving_average]' role='measure' type='quantitative' />
+      <column caption='Fifty Two Week High' datatype='real' name='[fifty_two_week_high]' role='measure' type='quantitative' />
+      <column caption='Fifty Two Week Low' datatype='real' name='[fifty_two_week_low]' role='measure' type='quantitative' />
+      <column caption='Fiscal Year End' datatype='string' name='[fiscal_year_end]' role='dimension' type='nominal' />
+      <column caption='Forward Pe' datatype='real' name='[forward_pe]' role='measure' type='quantitative' />
+      <column caption='Gross Profit Ttm' datatype='real' name='[gross_profit_ttm]' role='measure' type='quantitative' />
+      <column caption='Latest Quarter' datatype='date' name='[latest_quarter]' role='dimension' type='ordinal' />
+      <column caption='Market Capitalization' datatype='real' name='[market_capitalization]' role='measure' type='quantitative' />
+      <column caption='Name' datatype='string' name='[name]' role='dimension' type='nominal' />
+      <column caption='Operating Margin Ttm' datatype='real' name='[operating_margin_ttm]' role='measure' type='quantitative' />
+      <column caption='Pe Ratio' datatype='real' name='[pe_ratio]' role='measure' type='quantitative' />
+      <column caption='Peg Ratio' datatype='real' name='[peg_ratio]' role='measure' type='quantitative' />
+      <column caption='Price To Book Ratio' datatype='real' name='[price_to_book_ratio]' role='measure' type='quantitative' />
+      <column caption='Price To Sales Ratio Ttm' datatype='real' name='[price_to_sales_ratio_ttm]' role='measure' type='quantitative' />
+      <column caption='Profit Margin' datatype='real' name='[profit_margin]' role='measure' type='quantitative' />
+      <column caption='Quarterly Earnings Growth Yoy' datatype='real' name='[quarterly_earnings_growth_yoy]' role='measure' type='quantitative' />
+      <column caption='Quarterly Revenue Growth Yoy' datatype='real' name='[quarterly_revenue_growth_yoy]' role='measure' type='quantitative' />
+      <column caption='Relevance Score (News)' datatype='real' name='[relevance_score (news)]' role='measure' type='quantitative' />
+      <column caption='Relevance Score' datatype='real' name='[relevance_score]' role='measure' type='quantitative' />
+      <column caption='Return On Assets Ttm' datatype='real' name='[return_on_assets_ttm]' role='measure' type='quantitative' />
+      <column caption='Return On Equity Ttm' datatype='real' name='[return_on_equity_ttm]' role='measure' type='quantitative' />
+      <column caption='Revenue Per Share Ttm' datatype='real' name='[revenue_per_share_ttm]' role='measure' type='quantitative' />
+      <column caption='Revenue Ttm' datatype='real' name='[revenue_ttm]' role='measure' type='quantitative' />
+      <column caption='Sector' datatype='string' name='[sector]' role='dimension' type='nominal' />
+      <column caption='Sentiment Label (News)' datatype='string' name='[sentiment_label (news)]' role='dimension' type='nominal' />
+      <column caption='Sentiment Label' datatype='string' name='[sentiment_label]' role='dimension' type='nominal' />
+      <column caption='Sentiment Score (News)' datatype='real' name='[sentiment_score (news)]' role='measure' type='quantitative' />
+      <column caption='Sentiment Score' datatype='real' name='[sentiment_score]' role='measure' type='quantitative' />
+      <column caption='Shares Outstanding' datatype='real' name='[shares_outstanding]' role='measure' type='quantitative' />
+      <column caption='Source (News)' datatype='string' name='[source (news)]' role='dimension' type='nominal' />
+      <column caption='Source' datatype='string' name='[source]' role='dimension' type='nominal' />
+      <column caption='Symbol' datatype='string' name='[symbol]' role='dimension' type='nominal' />
+      <column caption='Ticker (News)' datatype='string' name='[ticker (news)]' role='dimension' type='nominal' />
+      <column caption='Ticker' datatype='string' name='[ticker]' role='dimension' type='nominal' />
+      <column caption='Time Published (News)' datatype='datetime' name='[time_published (news)]' role='dimension' type='ordinal' />
+      <column caption='Time Published' datatype='datetime' name='[time_published]' role='dimension' type='ordinal' />
+      <column caption='Title (News)' datatype='string' name='[title (news)]' role='dimension' type='nominal' />
+      <column caption='Title' datatype='string' name='[title]' role='dimension' type='nominal' />
+      <column caption='Trailing Pe' datatype='real' name='[trailing_pe]' role='measure' type='quantitative' />
+      <column caption='Two Hundred Day Moving Average' datatype='real' name='[two_hundred_day_moving_average]' role='measure' type='quantitative' />
+      <column-instance column='[sentiment_label]' derivation='None' name='[none:sentiment_label:nk]' pivot='key' type='nominal' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:sentiment_label:nk]' type='palette'>
+            <map to='#59a14f'>
+              <bucket>&quot;Bearish&quot;</bucket>
+            </map>
+            <map to='#76b7b2'>
+              <bucket>&quot;Somewhat-Bullish&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;Neutral&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;Bullish&quot;</bucket>
+            </map>
+            <map to='#ff9da7'>
+              <bucket>&quot;Somewhat-Bearish&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;India&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='hist_news' id='hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1'>
+            <properties context=''>
+              <relation connection='postgres.1d8ov8o14mdsa11b3en7a01x9g6t' name='hist_news' table='[alphavantage].[hist_news]' type='table' />
+            </properties>
+          </object>
+          <object caption='metrics' id='metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B'>
+            <properties context=''>
+              <relation connection='postgres.1d8ov8o14mdsa11b3en7a01x9g6t' name='metrics' table='[alphavantage].[metrics]' type='table' />
+            </properties>
+          </object>
+          <object caption='news' id='news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45'>
+            <properties context=''>
+              <relation connection='postgres.1d8ov8o14mdsa11b3en7a01x9g6t' name='news' table='[alphavantage].[news]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[ticker]' />
+              <expression op='[name]' />
+            </expression>
+            <first-end-point object-id='hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1' />
+            <second-end-point object-id='metrics (alphavantage.metrics)_6BEB6EDAEC8C4BDEA3C6C96000C0C13B' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[ticker]' />
+              <expression op='[ticker (news)]' />
+            </expression>
+            <first-end-point object-id='hist_news (alphavantage.hist_news)_06B007746DB54EB2AA41BD0D54D18BF1' />
+            <second-end-point object-id='news (alphavantage.news)_21208E58B3764964A4756C6A7E983C45' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <shared-views>
+    <shared-view name='federated.0ro49wo180s76213b0tik1edamqi'>
+      <datasources>
+        <datasource caption='prices+ (Multiple Connections)' name='federated.0ro49wo180s76213b0tik1edamqi' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0ro49wo180s76213b0tik1edamqi'>
+        <column caption='Date (Hist Prices)' datatype='date' name='[date (hist_prices)]' role='dimension' type='ordinal' />
+        <column-instance column='[symbol (hist_prices)]' derivation='None' name='[none:symbol (hist_prices):nk]' pivot='key' type='nominal' />
+        <column caption='Symbol (Hist Prices)' datatype='string' name='[symbol (hist_prices)]' role='dimension' type='nominal' />
+        <column-instance column='[date (hist_prices)]' derivation='Year' name='[yr:date (hist_prices):ok]' pivot='key' type='ordinal' />
+      </datasource-dependencies>
+      <filter class='categorical' column='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]'>
+        <groupfilter function='level-members' level='[none:symbol (hist_prices):nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+        <target field='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' />
+      </filter>
+      <filter class='categorical' column='[federated.0ro49wo180s76213b0tik1edamqi].[yr:date (hist_prices):ok]'>
+        <groupfilter function='level-members' level='[yr:date (hist_prices):ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+        <target field='[federated.0ro49wo180s76213b0tik1edamqi].[yr:date (hist_prices):ok]' />
+      </filter>
+    </shared-view>
+  </shared-views>
+  <worksheets>
+    <worksheet name='Price_Visualization'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='prices+ (Multiple Connections)' name='federated.0ro49wo180s76213b0tik1edamqi' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0ro49wo180s76213b0tik1edamqi'>
+            <column caption='Date (Hist Prices)' datatype='date' name='[date (hist_prices)]' role='dimension' type='ordinal' />
+            <column-instance column='[symbol (hist_prices)]' derivation='None' name='[none:symbol (hist_prices):nk]' pivot='key' type='nominal' />
+            <column caption='Price (Hist Prices)' datatype='real' name='[price (hist_prices)]' role='measure' type='quantitative' />
+            <column-instance column='[price (hist_prices)]' derivation='Sum' name='[sum:price (hist_prices):qk]' pivot='key' type='quantitative' />
+            <column caption='Symbol (Hist Prices)' datatype='string' name='[symbol (hist_prices)]' role='dimension' type='nominal' />
+            <column-instance column='[date (hist_prices)]' derivation='Day-Trunc' name='[tdy:date (hist_prices):qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date (hist_prices)]' derivation='Year' name='[yr:date (hist_prices):ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.0ro49wo180s76213b0tik1edamqi].[sum:price (hist_prices):qk]' included-values='non-null' />
+          <slices>
+            <column>[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]</column>
+            <column>[federated.0ro49wo180s76213b0tik1edamqi].[sum:price (hist_prices):qk]</column>
+            <column>[federated.0ro49wo180s76213b0tik1edamqi].[yr:date (hist_prices):ok]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.0ro49wo180s76213b0tik1edamqi].[tdy:date (hist_prices):qk]' scope='cols' value='Year' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0ro49wo180s76213b0tik1edamqi].[sum:price (hist_prices):qk]</rows>
+        <cols>[federated.0ro49wo180s76213b0tik1edamqi].[tdy:date (hist_prices):qk]</cols>
+      </table>
+      <simple-id uuid='{F7772282-C7F7-4785-8135-A1BA887DE04D}' />
+    </worksheet>
+    <worksheet name='Sheet 3'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='hist_news (alphavantage.hist_news)+ (newsdata)' name='federated.0o98wmv0r56u1h1gqzf050kcm7w5' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0o98wmv0r56u1h1gqzf050kcm7w5'>
+            <column-instance column='[time_published]' derivation='Day' name='[dy:time_published:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[time_published]' derivation='Month' name='[mn:time_published:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[sentiment_label]' derivation='None' name='[none:sentiment_label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ticker]' derivation='None' name='[none:ticker:nk]' pivot='key' type='nominal' />
+            <column caption='Relevance Score' datatype='real' name='[relevance_score]' role='measure' type='quantitative' />
+            <column caption='Sentiment Label' datatype='string' name='[sentiment_label]' role='dimension' type='nominal' />
+            <column-instance column='[relevance_score]' derivation='Sum' name='[sum:relevance_score:qk]' pivot='key' type='quantitative' />
+            <column caption='Ticker' datatype='string' name='[ticker]' role='dimension' type='nominal' />
+            <column caption='Time Published' datatype='datetime' name='[time_published]' role='dimension' type='ordinal' />
+            <column-instance column='[time_published]' derivation='Year' name='[yr:time_published:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0o98wmv0r56u1h1gqzf050kcm7w5].[none:sentiment_label:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.0o98wmv0r56u1h1gqzf050kcm7w5].[none:ticker:nk] * [federated.0o98wmv0r56u1h1gqzf050kcm7w5].[sum:relevance_score:qk])</rows>
+        <cols>([federated.0o98wmv0r56u1h1gqzf050kcm7w5].[yr:time_published:ok] / ([federated.0o98wmv0r56u1h1gqzf050kcm7w5].[mn:time_published:ok] / [federated.0o98wmv0r56u1h1gqzf050kcm7w5].[dy:time_published:ok]))</cols>
+      </table>
+      <simple-id uuid='{A6C00DC6-D5B5-4B0F-A733-09A76F5CD9C9}' />
+    </worksheet>
+    <worksheet name='Volume'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='prices+ (Multiple Connections)' name='federated.0ro49wo180s76213b0tik1edamqi' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0ro49wo180s76213b0tik1edamqi'>
+            <column caption='Date (Hist Prices)' datatype='date' name='[date (hist_prices)]' role='dimension' type='ordinal' />
+            <column-instance column='[date (hist_prices)]' derivation='Day' name='[dy:date (hist_prices):qk]' pivot='key' type='quantitative' />
+            <column-instance column='[symbol (hist_prices)]' derivation='None' name='[none:symbol (hist_prices):nk]' pivot='key' type='nominal' />
+            <column-instance column='[volume]' derivation='Sum' name='[sum:volume:qk]' pivot='key' type='quantitative' />
+            <column caption='Symbol (Hist Prices)' datatype='string' name='[symbol (hist_prices)]' role='dimension' type='nominal' />
+            <column caption='Volume' datatype='real' name='[volume]' role='measure' type='quantitative' />
+            <column-instance column='[date (hist_prices)]' derivation='Year' name='[yr:date (hist_prices):ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.0ro49wo180s76213b0tik1edamqi].[sum:volume:qk]' included-values='non-null' />
+          <slices>
+            <column>[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]</column>
+            <column>[federated.0ro49wo180s76213b0tik1edamqi].[sum:volume:qk]</column>
+            <column>[federated.0ro49wo180s76213b0tik1edamqi].[yr:date (hist_prices):ok]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0ro49wo180s76213b0tik1edamqi].[dy:date (hist_prices):qk]' value='' />
+          </style-rule>
+          <style-rule element='axis-title'>
+            <format attr='font-size' field='[federated.0ro49wo180s76213b0tik1edamqi].[dy:date (hist_prices):qk]' value='8' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0ro49wo180s76213b0tik1edamqi].[sum:volume:qk]</rows>
+        <cols>[federated.0ro49wo180s76213b0tik1edamqi].[dy:date (hist_prices):qk]</cols>
+      </table>
+      <simple-id uuid='{5DE83DFD-C5C5-489E-B9A7-F7ACD0C3C9C3}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard _.fcp.AccessibleZoneTabOrder.true...enable-sort-zone-taborder='true' name='Dashboard 1'>
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource caption='prices+ (Multiple Connections)' name='federated.0ro49wo180s76213b0tik1edamqi' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0ro49wo180s76213b0tik1edamqi'>
+        <column caption='Date (Hist Prices)' datatype='date' name='[date (hist_prices)]' role='dimension' type='ordinal' />
+        <column-instance column='[symbol (hist_prices)]' derivation='None' name='[none:symbol (hist_prices):nk]' pivot='key' type='nominal' />
+        <column caption='Symbol (Hist Prices)' datatype='string' name='[symbol (hist_prices)]' role='dimension' type='nominal' />
+        <column-instance column='[date (hist_prices)]' derivation='Year' name='[yr:date (hist_prices):ok]' pivot='key' type='ordinal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='25' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='5250' id='26' type-v2='title' w='98400' x='800' y='1000'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='92750' id='7' param='horz' type-v2='layout-flow' w='98400' x='800' y='6250'>
+              <zone h='92750' id='5' type-v2='layout-basic' w='82400' x='800' y='6250'>
+                <zone h='46375' id='3' name='Price_Visualization' w='82400' x='800' y='6250'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='46375' id='10' name='Volume' w='82400' x='800' y='52625'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone fixed-size='160' h='92750' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='16000' x='83200' y='6250'>
+                <zone h='9375' id='11' mode='slider' name='Price_Visualization' param='[federated.0ro49wo180s76213b0tik1edamqi].[yr:date (hist_prices):ok]' type-v2='filter' values='database' w='16000' x='83200' y='6250'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='83375' id='8' name='Price_Visualization' param='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' type-v2='filter' w='16000' x='83200' y='15625'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='800' minheight='800' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='30' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='29' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone h='5250' id='26' type-v2='title' w='98400' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='9375' id='11' mode='slider' name='Price_Visualization' param='[federated.0ro49wo180s76213b0tik1edamqi].[yr:date (hist_prices):ok]' type-v2='filter' values='database' w='16000' x='83200' y='6250'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='83375' id='8' mode='checkdropdown' name='Price_Visualization' param='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' type-v2='filter' w='16000' x='83200' y='15625'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='46375' id='3' is-fixed='true' name='Price_Visualization' w='82400' x='800' y='6250'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='46375' id='10' is-fixed='true' name='Volume' w='82400' x='800' y='52625'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{8E5EFB26-A337-4374-A466-F37EBF956D37}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='51'>
+    <window class='worksheet' name='Price_Visualization'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='slider' param='[federated.0ro49wo180s76213b0tik1edamqi].[yr:date (hist_prices):ok]' type='filter' />
+            <card param='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' type='filter' />
+            <card pane-specification-id='0' param='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' type='color' />
+            <card param='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' type='highlighter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{C144E5E7-9B5D-43E2-BA09-A4D041EB6A8E}' />
+    </window>
+    <window class='worksheet' name='Volume'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='slider' param='[federated.0ro49wo180s76213b0tik1edamqi].[yr:date (hist_prices):ok]' type='filter' />
+            <card param='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' type='filter' />
+            <card pane-specification-id='0' param='[federated.0ro49wo180s76213b0tik1edamqi].[none:symbol (hist_prices):nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{DBACEA32-AC6F-42D4-AA11-AC52717E3855}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Sheet 3'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.0o98wmv0r56u1h1gqzf050kcm7w5].[none:sentiment_label:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{D7C19E7D-787C-451F-8F6B-545B646D62AC}' />
+    </window>
+    <window class='dashboard' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Price_Visualization'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Volume'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='11' />
+      <simple-id uuid='{F5A1AB39-AE33-499B-A2E3-C0CC06C3E6DA}' />
+    </window>
+  </windows>
+</workbook>
