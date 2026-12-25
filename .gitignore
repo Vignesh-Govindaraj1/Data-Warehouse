@@ -1,2 +1,17 @@
-# created by virtualenv automatically
-*
+# Local Python environments and generated artifacts
+/.venv/
+/venv/
+/Lib/
+/Scripts/
+/pyvenv.cfg
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+/output/
+*.twbr
