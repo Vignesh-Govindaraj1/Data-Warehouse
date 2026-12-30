@@ -21,3 +21,4 @@ jobs:
           python -m warehouse.pipeline load --input sample.jsonl --database sample.sqlite
           python -m warehouse.pipeline load --input sample.jsonl --database sample.sqlite
           python -m warehouse.pipeline report --database sample.sqlite
+          python -m warehouse.reconcile --expected sample.jsonl --database sample.sqlite --source synthetic_v1
