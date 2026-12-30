@@ -40,6 +40,29 @@ The natural key is (instrument, timestamp, source). Identical retries are ignore
 
 Default fixture verified locally: 42 records inserted, 42 exact duplicates skipped on replay, 42 total stored, 14 daily groups. Eight regression tests cover data validation, UTC normalization, idempotency, provenance, aggregation and transaction rollback. The SQLite schema is an educational example; the original Tableau workbook neither reads nor validates this schema.
 
+## Reconcile a complete source snapshot
+
+After loading the fixture, run the read-only quality check:
+
+```bash
+python -m warehouse.reconcile --expected output/sentiment.jsonl --database output/warehouse.sqlite --source synthetic_v1
+```
+
+The check compares exact normalized facts in the complete source snapshot with
+all stored facts for that source. It reports matched, missing, unexpected and
+conflicting keys, overall and by UTC date/instrument. Equal totals alone are
+not proof of reconciliation. Exact duplicate input facts are counted once;
+conflicting input facts, duplicate JSON object fields, invalid records, empty
+snapshots and mixed sources are rejected. Other warehouse sources are excluded.
+Exit status is 0 for an exact match, 2 for discrepancies (JSON still emitted),
+and 1 for invalid input or database errors. The database is opened read-only;
+no rows or historical artifacts are modified.
+
+This is a full-snapshot contract, not an incremental feed or a verification of
+source licensing or authenticity. Use only a source for which the entire
+expected snapshot is known and authorized. It is an in-memory educational
+check for bounded datasets, not a production-scale reconciliation engine.
+
 ## Original academic artifacts
 
 - `Investing_scrap.py`: historical sketch of external sentiment ingestion to Google Cloud Storage. Do not execute it as-is: it starts a scheduler on import, assumes a JSON response, lacks a datetime import and expects external configuration. The offline pipeline replaces none of its historical results.

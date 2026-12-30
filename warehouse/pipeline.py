@@ -92,11 +92,20 @@ def synthetic_records(days=7, seed=42):
                 }
 
 
+def unique_fields(pairs):
+    record = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError("duplicate JSON field")
+        record[key] = value
+    return record
+
+
 def read_jsonl(path):
     with Path(path).open(encoding="utf-8") as handle:
         for line_no, line in enumerate(handle, 1):
             try:
-                yield Observation.from_record(json.loads(line))
+                yield Observation.from_record(json.loads(line, object_pairs_hook=unique_fields))
             except (ValueError, TypeError) as exc:
                 raise ValueError(f"line {line_no}: {exc}") from exc
 
